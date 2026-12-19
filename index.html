@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مسابقة الـ Speaking — English Mood Academy</title>
+<style>
+  :root{--brand:#6c3fd4;--brand2:#8b5cf6;--accent:#ffb020;--bg:#f6f3ff;--card:#fff;
+    --text:#241b3a;--muted:#6f6790;--ok:#1d9d63;--warn:#d97706;--bad:#dc2626;--radius:18px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);
+    color:var(--text);min-height:100dvh}
+  .wrap{max-width:560px;margin:0 auto;padding:16px 16px 40px}
+  header{text-align:center;padding:14px 0 6px}
+  .logo{font-size:26px;font-weight:800;color:var(--brand)}
+  .logo span{color:var(--accent)}
+  .subtitle{color:var(--muted);font-size:14px;margin-top:2px}
+  .demo-banner{background:#fff7e0;border:2px dashed var(--accent);border-radius:12px;
+    padding:10px 12px;font-size:14px;text-align:center;margin:12px 0}
+  .card{background:var(--card);border-radius:var(--radius);padding:20px;
+    box-shadow:0 4px 18px rgba(80,50,180,.10);margin-top:14px}
+  h2{margin:0 0 10px;font-size:20px}
+  .muted{color:var(--muted);font-size:14px;line-height:1.7}
+  input[type=text]{width:100%;padding:14px;font-size:18px;border:2px solid #ddd4f5;
+    border-radius:12px;text-align:center;letter-spacing:2px;text-transform:uppercase}
+  input[type=text]:focus{outline:none;border-color:var(--brand)}
+  button{font-family:inherit;cursor:pointer;border:none;border-radius:14px;
+    padding:14px 18px;font-size:17px;font-weight:700;width:100%}
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+  .btn-primary:disabled{opacity:.5}
+  .btn-ghost{background:#efeafd;color:var(--brand)}
+  .btn-row{display:flex;gap:10px;margin-top:12px}
+  .btn-row button{flex:1}
+  .progress{height:10px;background:#e7e0fb;border-radius:99px;overflow:hidden;margin:10px 0}
+  .progress>div{height:100%;background:linear-gradient(90deg,var(--brand),var(--accent));
+    border-radius:99px;transition:width .4s}
+  .q-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+  .listen-prompt{text-align:center;font-size:20px;font-weight:800;line-height:1.7;margin:16px 0 4px}
+  .listen-sub{text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
+  .fb-question{direction:ltr;text-align:left;background:#f7f5ff;border:2px solid #ddd4f5;
+    border-radius:12px;padding:12px 14px;font-size:17px;font-weight:700;line-height:1.6;margin-top:12px}
+  .fb-hint{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.7}
+  tr.winner{background:#fff7e0;font-weight:800}
+  .listen-btn{width:auto;padding:9px 16px;font-size:15px;background:#efeafd;color:var(--brand)}
+  .rec-zone{text-align:center;padding:18px 0 6px}
+  .rec-btn{width:104px;height:104px;border-radius:50%;font-size:42px;color:#fff;
+    background:linear-gradient(135deg,var(--brand),var(--brand2));
+    box-shadow:0 8px 24px rgba(108,63,212,.35)}
+  .rec-btn.recording{background:linear-gradient(135deg,#dc2626,#f97316);
+    animation:pulse 1.2s infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .timer{font-size:22px;font-weight:800;margin-top:10px;font-variant-numeric:tabular-nums}
+  .meter{height:12px;background:#eee7fd;border-radius:99px;overflow:hidden;margin:12px auto 4px;max-width:320px}
+  .meter>div{height:100%;width:0;background:var(--ok);transition:width .08s}
+  .warn-box{background:#fff7e0;border:2px solid var(--accent);border-radius:12px;
+    padding:12px;font-size:15px;margin-top:14px;line-height:1.7}
+  .error-box{background:#fdecec;border:2px solid #f5b5b5;border-radius:12px;
+    padding:12px;font-size:15px;margin-top:14px;line-height:1.7}
+  audio{width:100%;margin-top:12px}
+  .score-big{font-size:52px;font-weight:900;color:var(--brand);text-align:center}
+  .score-big small{font-size:20px;color:var(--muted)}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+  .bar-row .lbl{width:118px;flex-shrink:0}
+  .bar-row .val{width:44px;text-align:left;font-weight:700}
+  .bar{flex:1;height:10px;background:#eee7fd;border-radius:99px;overflow:hidden}
+  .bar>div{height:100%;background:var(--brand2);border-radius:99px}
+  .feedback{line-height:1.9;font-size:16px}
+  .model{direction:ltr;text-align:left;background:#f2fdf6;border:2px solid #bde8cf;
+    border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.6;margin-top:12px}
+  .transcript{direction:ltr;text-align:left;background:#f7f5ff;border-radius:12px;
+    padding:10px 14px;font-size:15px;color:var(--muted);margin-top:12px;line-height:1.6}
+  table{width:100%;border-collapse:collapse;font-size:16px}
+  td,th{padding:10px 8px;border-bottom:1px solid #eee7fd;text-align:right}
+  tr.me{background:#efeafd;font-weight:800}
+  .medal{font-size:19px}
+  select{width:100%;padding:12px;font-size:16px;border:2px solid #ddd4f5;border-radius:12px;
+    font-family:inherit;background:#fff}
+  .hidden{display:none!important}
+  .day-chip{display:inline-block;background:#efeafd;color:var(--brand);border-radius:99px;
+    padding:4px 14px;font-weight:700;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">English Mood <span>Academy</span></div>
+    <div class="subtitle">مسابقة الـ Speaking الأسبوعية 🎤</div>
+  </header>
+  <div id="demoBanner" class="demo-banner hidden">
+    ⚠️ <b>وضع تجريبي (Demo)</b> — النقاط دي للتجربة بس ومش تقييم حقيقي، ومش هتتحسب في المسابقة.
+  </div>
+
+  <!-- ===== Login ===== -->
+  <section id="screenLogin" class="card">
+    <h2>أهلًا بيك 👋</h2>
+    <p class="muted">دخّل الكود الخاص بيك اللي المستر اداهولك، وابدأ أسئلة النهاردة.
+      من السبت للخميس كل يوم 5 أسئلة: <b>هتسمع السؤال بصوت البوت (مش هيبقى مكتوب)</b>
+      وتجاوب بصوتك وتاخد نقاطك. والجمعة يوم النتائج والفايزين 🏆</p>
+    <input id="codeInput" type="text" placeholder="EMA-XXXXXX" autocomplete="off"
+      autocapitalize="characters" maxlength="20">
+    <div class="btn-row"><button id="loginBtn" class="btn-primary">ابدأ 🚀</button></div>
+    <div id="loginError" class="error-box hidden"></div>
+    <p id="demoHint" class="muted hidden">للتجربة: اكتب <b>DEMO1</b> ودوس ابدأ.</p>
+  </section>
+
+  <!-- ===== Home / today ===== -->
+  <section id="screenHome" class="card hidden">
+    <h2 id="homeTitle">أسئلة النهاردة</h2>
+    <div><span class="day-chip" id="dayChip"></span></div>
+    <div class="progress"><div id="dayProgress" style="width:0%"></div></div>
+    <p class="muted" id="homeStatus"></p>
+    <div id="demoDayPicker" class="hidden">
+      <p class="muted">وضع تجريبي: اختار أي يوم عشان تجربه:</p>
+      <select id="daySelect"></select>
+    </div>
+    <div class="btn-row">
+      <button id="startBtn" class="btn-primary">يلا نبدأ 🎤</button>
+      <button id="boardBtn" class="btn-ghost">الترتيب 🏆</button>
+    </div>
+    <div id="homeError" class="error-box hidden"></div>
+  </section>
+
+  <!-- ===== Question ===== -->
+  <section id="screenQuestion" class="card hidden">
+    <div class="q-meta"><span id="qCounter"></span><span id="qTopic"></span></div>
+    <div class="progress"><div id="qProgress" style="width:0%"></div></div>
+    <!-- AUDIO ONLY: the question is spoken, never written here (listening
+         training). Written question appears only in feedback, after answering. -->
+    <div class="listen-prompt">🎧 اسمع السؤال كويس...</div>
+    <div class="listen-sub">السؤال مش مكتوب، لازم تسمعه وتفهمه عشان تجاوب.<br>
+      لو ملحقتش، اسمعه تاني أو اسمعه بالراحة.</div>
+    <div class="btn-row">
+      <button id="listenBtn" class="listen-btn">🔊 اسمع السؤال تاني</button>
+      <button id="listenSlowBtn" class="listen-btn">🐢 اسمعه بالراحة</button>
+    </div>
+    <div class="rec-zone">
+      <button id="recBtn" class="rec-btn" aria-label="تسجيل">🎤</button>
+      <div class="timer" id="recTimer">0:00</div>
+      <div class="meter"><div id="meterFill"></div></div>
+      <p class="muted" id="recHint">دوس على الميكروفون واتكلم بالإنجليزي</p>
+    </div>
+    <audio id="playback" controls class="hidden"></audio>
+    <div id="recWarn" class="warn-box hidden"></div>
+    <div class="btn-row hidden" id="submitRow">
+      <button id="submitBtn" class="btn-primary">ابعت الإجابة ✅</button>
+      <button id="rerecordBtn" class="btn-ghost">سجّل تاني 🔁</button>
+    </div>
+    <div id="qError" class="error-box hidden"></div>
+  </section>
+
+  <!-- ===== Feedback ===== -->
+  <section id="screenFeedback" class="card hidden">
+    <div class="score-big"><span id="fbScore">0</span><small> / 10</small></div>
+    <div id="fbBars"></div>
+    <div class="feedback" id="fbText"></div>
+    <div class="fb-question hidden" id="fbQuestion"></div>
+    <div class="fb-hint hidden" id="fbHint"></div>
+    <div class="transcript hidden" id="fbTranscript"></div>
+    <div class="model hidden" id="fbModel"></div>
+    <div style="margin-top:10px">
+      <button id="listenModelBtn" class="listen-btn hidden">🔊 اسمع الإجابة النموذجية</button>
+    </div>
+    <div class="btn-row">
+      <button id="nextBtn" class="btn-primary">السؤال اللي بعده ➡️</button>
+    </div>
+    <div class="btn-row">
+      <button id="appealBtn" class="btn-ghost">أنا قلتها صح ✋</button>
+    </div>
+    <p class="muted hidden" id="appealDone">وصل طلبك، المستر هيراجع إجابتك بنفسه ✅</p>
+  </section>
+
+  <!-- ===== Summary ===== -->
+  <section id="screenSummary" class="card hidden">
+    <h2>خلصت أسئلة النهاردة 🎉</h2>
+    <div class="score-big"><span id="sumScore">0</span><small> / 50</small></div>
+    <p class="muted" id="sumText"></p>
+    <div class="btn-row">
+      <button id="sumBoardBtn" class="btn-primary">شوف الترتيب 🏆</button>
+      <button id="sumHomeBtn" class="btn-ghost">الرئيسية</button>
+    </div>
+  </section>
+
+  <!-- ===== Leaderboard ===== -->
+  <section id="screenBoard" class="card hidden">
+    <h2 id="boardTitle">ترتيب الأسبوع 🏆</h2>
+    <p class="muted" id="boardNote">أول 3 في آخر الأسبوع ليهم مكافأة 🎁</p>
+    <table><thead><tr><th>#</th><th>الاسم</th><th>النقاط</th></tr></thead>
+      <tbody id="boardBody"></tbody></table>
+    <div class="btn-row"><button id="boardBackBtn" class="btn-ghost">رجوع</button></div>
+  </section>
+</div>
+
+<script>
+"use strict";
+/* ================= CONFIG =================
+   After deploying the Cloudflare Worker, paste its URL here, e.g.
+   BACKEND_URL: "https://ema-speaking.<your-subdomain>.workers.dev"
+   While BACKEND_URL is empty the page runs in clearly-labelled DEMO mode. */
+const CONFIG = { BACKEND_URL: "" };
+const DEMO = !CONFIG.BACKEND_URL;
+
+/* Question bank — injected by tools/build-frontend.mjs from questions.json.
+   In real mode the backend serves today's questions and this copy is only
+   a demo fallback; build with --production to strip answers/keywords. */
+const BANK = {"days":[{"day":1,"questions":[{"difficulty":"easy","hintAr":"احكي عن حاجة عملتها فعلًا، واستخدم الماضي.","id":"d1q1","keywords":["went","visited","played","watched","stayed","studied","family","friends","home","club","park"],"minWords":6,"modelAnswer":"Last weekend, I stayed at home with my family and watched a film with my brother.","patterns":["\\b(i|we) (went|visited|played|watched|stayed|studied|travelled|traveled|slept|helped)\\b"],"targetStructure":"Past simple","text":"What did you do last weekend?","type":"life"},{"difficulty":"easy","hintAr":"قول مع مين ورحتوا فين.","id":"d1q2","keywords":["with","family","friends","cousins","grandmother","grandfather","park","club","mall","home","village"],"minWords":7,"modelAnswer":"I spent time with my cousins, and we went to the park near our house.","patterns":["\\bwith (my|some|a)\\b"],"targetStructure":"Past simple + with","text":"Who did you spend time with, and where did you go?","type":"life"},{"difficulty":"medium","hintAr":"اختار لحظة واحدة وقول ليه كانت الأحلى.","id":"d1q3","keywords":["best","because","fun","happy","enjoyed","laughed","won","delicious"],"minWords":8,"modelAnswer":"The best moment was playing football with my friends because we laughed a lot and my team won.","patterns":["\\bbecause\\b","\\bthe best\\b"],"targetStructure":"Past simple + because","text":"What was the best moment of your weekend? Why?","type":"life"},{"difficulty":"easy","hintAr":"جاوب بصراحة: ذاكرت ولا ريّحت؟","id":"d1q4","keywords":["studied","homework","relaxed","rested","lessons","revision","slept"],"minWords":6,"modelAnswer":"I studied a little on Saturday morning, then I relaxed for the rest of the weekend.","patterns":["\\b(i|we) (studied|relaxed|rested|did|revised)\\b"],"targetStructure":"Past simple yes/no answers","text":"Did you study at the weekend, or did you relax all the time?","type":"life"},{"difficulty":"medium","hintAr":"تلات حاجات بالماضي، وحاول تستخدم أفعال غير منتظمة زي went و saw.","id":"d1q5","keywords":["went","ate","drank","saw","met","played","studied","watched","helped","bought","slept","woke"],"minWords":10,"modelAnswer":"Yesterday, I woke up early, went to school, and played football with my friends in the evening.","patterns":["\\b(went|ate|saw|met|played|studied|watched|helped|bought|slept|woke|drank|read|wrote)\\b"],"targetStructure":"Past simple (irregular verbs)","text":"Tell me three things you did yesterday. Use the past simple.","type":"curriculum"}],"topic":"Your weekend","topicAr":"الويك إند بتاعك","weekdayAr":"السبت"},{"day":2,"questions":[{"difficulty":"easy","hintAr":"قول المادة وليه بتحبها.","id":"d2q1","keywords":["english","maths","math","science","arabic","history","geography","because","interesting","easy","fun"],"minWords":8,"modelAnswer":"My favourite subject is English because it is interesting and I like speaking it.","patterns":["\\bmy favou?rite subject is\\b","\\bbecause\\b"],"targetStructure":"Present simple + because","text":"What is your favourite subject at school? Why do you like it?","type":"life"},{"difficulty":"easy","hintAr":"اوصف صاحبك بصفتين على الأقل.","id":"d2q2","keywords":["kind","funny","helpful","clever","friendly","quiet","active","tall","short"],"minWords":8,"modelAnswer":"My best friend is kind and funny. He always helps me when I don't understand a lesson.","patterns":["\\b(he|she) is\\b"],"targetStructure":"Present simple (he/she is + adjective)","text":"Describe your best friend at school. What is he or she like?","type":"life"},{"difficulty":"easy","hintAr":"استخدم usually أو always.","id":"d2q3","keywords":["eat","play","talk","friends","sandwich","football","sit","drink"],"minWords":7,"modelAnswer":"During the break, I usually eat my sandwich and talk with my friends.","patterns":["\\b(i|we) (usually|always|often)\\b","\\bduring the break\\b"],"targetStructure":"Present simple + adverbs of frequency","text":"What do you usually do during the school break?","type":"life"},{"difficulty":"medium","hintAr":"قول أصعب حاجة بالنسبالك.","id":"d2q4","keywords":["hard","difficult","homework","exams","early","wake","subjects","memorise","memorize"],"minWords":7,"modelAnswer":"The hardest thing for me is waking up very early every day.","patterns":["\\bthe hardest thing\\b","\\b(it|that) is (hard|difficult)\\b"],"targetStructure":"Superlative (the hardest)","text":"What is the hardest thing about school for you?","type":"life"},{"difficulty":"medium","hintAr":"استخدم صيغة مقارنة مع than.","id":"d2q5","keywords":["easier","harder","more interesting","more difficult","than","better"],"minWords":9,"modelAnswer":"English is easier than maths, but science is more interesting than history.","patterns":["\\b(easier|harder|better|more interesting|more difficult) than\\b"],"targetStructure":"Comparatives (easier than / more interesting than)","text":"Compare two subjects: which is easier, and which is more interesting?","type":"curriculum"}],"topic":"School life","topicAr":"حياتك في المدرسة","weekdayAr":"الأحد"},{"day":3,"questions":[{"difficulty":"easy","hintAr":"قول أكلك المفضل ومين بيطبخه.","id":"d3q1","keywords":["pizza","chicken","rice","pasta","fish","mother","father","grandmother","cooks","delicious"],"minWords":7,"modelAnswer":"My favourite food is grilled chicken with rice. My mother cooks it at home.","patterns":["\\bmy favou?rite food is\\b","\\bmy (mother|father|grandmother) cooks\\b"],"targetStructure":"Present simple","text":"What is your favourite food? Who cooks it at home?","type":"life"},{"difficulty":"easy","hintAr":"فطرت إيه النهاردة؟ استخدم الماضي.","id":"d3q2","keywords":["ate","bread","cheese","eggs","egg","beans","foul","milk","tea","sandwich","drank"],"minWords":6,"modelAnswer":"For breakfast today, I ate bread and cheese and drank a cup of tea.","patterns":["\\bi (ate|drank|had)\\b"],"targetStructure":"Past simple","text":"What did you eat for breakfast today?","type":"life"},{"difficulty":"easy","hintAr":"قول كل قد إيه بتاكله.","id":"d3q3","keywords":["like","love","sometimes","once","week","month","rarely","never","burger","pizza"],"minWords":7,"modelAnswer":"I like fast food, but I only eat it once a month because it is not healthy.","patterns":["\\b(once|twice) a (week|month)\\b","\\bi (like|love|don't like|do not like)\\b"],"targetStructure":"Present simple + frequency","text":"Do you like fast food? How often do you eat it?","type":"life"},{"difficulty":"easy","hintAr":"رياضة بتلعبها أو نفسك تلعبها.","id":"d3q4","keywords":["football","basketball","swimming","tennis","run","running","play","would like"],"minWords":7,"modelAnswer":"I play football twice a week, and I would like to learn swimming too.","patterns":["\\bi (play|would like to play|like playing)\\b"],"targetStructure":"Present simple / would like to","text":"What sport do you play, or what sport would you like to play?","type":"life"},{"difficulty":"medium","hintAr":"نصيحتين: واحدة بـ should وواحدة بـ shouldn't.","id":"d3q5","keywords":["should","shouldn't","should not","eat","drink","sleep","exercise","vegetables","water"],"minWords":10,"modelAnswer":"You should eat vegetables and drink a lot of water. You shouldn't stay up late at night.","patterns":["\\byou should\\b","\\byou shouldn't\\b","\\byou should not\\b"],"targetStructure":"Modals: should / shouldn't","text":"Give two pieces of advice to stay healthy. Use should and shouldn't.","type":"curriculum"}],"topic":"Food and health","topicAr":"الأكل والصحة","weekdayAr":"الاثنين"},{"day":4,"questions":[{"difficulty":"easy","hintAr":"أكتر حاجة بتستخدم الموبايل فيها إيه؟","id":"d4q1","keywords":["games","videos","studying","youtube","chat","friends","music","lessons"],"minWords":7,"modelAnswer":"I use my phone mostly for watching videos and chatting with my friends.","patterns":["\\bi (use|watch|play|study)\\b","\\bmost(ly)?\\b"],"targetStructure":"Present simple","text":"What do you use your phone for most: games, videos, or studying?","type":"life"},{"difficulty":"medium","hintAr":"قول عدد الساعات ورأيك.","id":"d4q2","keywords":["hour","hours","too much","a lot","only","think"],"minWords":7,"modelAnswer":"I spend about three hours a day on my phone. I think that is a bit too much.","patterns":["\\b\\d+ hours?\\b","\\b(one|two|three|four|five|six) hours?\\b"],"targetStructure":"Present simple + opinion","text":"How many hours a day do you spend on your phone? Is that too much?","type":"life"},{"difficulty":"easy","hintAr":"اسم التطبيق أو اللعبة وليه بتحبها.","id":"d4q3","keywords":["game","app","because","fun","play","friends","watch","learn"],"minWords":8,"modelAnswer":"My favourite game is a football game because I can play it with my friends online.","patterns":["\\bmy favou?rite (app|game) is\\b","\\bbecause\\b"],"targetStructure":"Present simple + because","text":"What is your favourite app or game? Why do you like it?","type":"life"},{"difficulty":"hard","hintAr":"رأيك مع سبب، وممكن تقول الناحيتين.","id":"d4q4","keywords":["help","learn","distract","because","lessons","videos","games","both"],"minWords":9,"modelAnswer":"I think phones can help students learn if they watch lessons, but games can distract them.","patterns":["\\bi think\\b","\\bbecause\\b"],"targetStructure":"Opinion: I think ... because ...","text":"Do you think phones help students learn, or distract them? Why?","type":"life"},{"difficulty":"medium","hintAr":"استخدم have + التصريف التالت.","id":"d4q5","keywords":["have watched","have seen","never","lesson","online","english","maths","science","about"],"minWords":8,"modelAnswer":"Yes, I have watched an English lesson online. It was about the past simple.","patterns":["\\bi have (watched|seen|never)\\b","\\bi've (watched|seen|never)\\b"],"targetStructure":"Present perfect (have + past participle)","text":"Have you ever watched a lesson online? What was it about?","type":"curriculum"}],"topic":"Technology and phones","topicAr":"التكنولوجيا والموبايل","weekdayAr":"الثلاثاء"},{"day":5,"questions":[{"difficulty":"easy","hintAr":"الشغلانة وليه اخترتها.","id":"d5q1","keywords":["doctor","teacher","engineer","player","police","programmer","because","help","like"],"minWords":8,"modelAnswer":"I would like to be an engineer because I love maths and building things.","patterns":["\\bi would like to be\\b","\\bi want to be\\b","\\bbecause\\b"],"targetStructure":"would like to be + because","text":"What job would you like to do in the future? Why?","type":"life"},{"difficulty":"easy","hintAr":"استخدم going to لخطة جاية.","id":"d5q2","keywords":["going to","travel","visit","sea","beach","alexandria","village","family","play","learn"],"minWords":7,"modelAnswer":"Next summer, I am going to travel to Alexandria with my family and swim in the sea.","patterns":["\\bi am going to\\b","\\bi'm going to\\b","\\bwe are going to\\b"],"targetStructure":"going to (future plans)","text":"What are you going to do next summer holiday?","type":"life"},{"difficulty":"hard","hintAr":"اختار ناحية وبرر اختيارك.","id":"d5q3","keywords":["money","enjoy","important","because","happy","both"],"minWords":9,"modelAnswer":"I think enjoying your work is more important than money because you spend most of your life at work.","patterns":["\\bmore important\\b","\\bi think\\b","\\bbecause\\b"],"targetStructure":"Comparative + opinion","text":"Which is more important for a good job: money or enjoying your work? Why?","type":"life"},{"difficulty":"easy","hintAr":"مهارة واحدة نفسك تتعلمها.","id":"d5q4","keywords":["learn","english","swimming","drawing","computer","programming","football","speak"],"minWords":6,"modelAnswer":"This year, I want to learn how to speak English fluently.","patterns":["\\bi want to learn\\b","\\bi would like to learn\\b"],"targetStructure":"want to + verb","text":"What skill do you want to learn this year?","type":"life"},{"difficulty":"medium","hintAr":"توقعين بـ will.","id":"d5q5","keywords":["will","cars","schools","robots","fly","electric","online","future"],"minWords":10,"modelAnswer":"In the future, cars will be electric, and students will learn from home using robots.","patterns":["\\bwill (be|have|fly|use|learn|travel|live)\\b"],"targetStructure":"will (predictions)","text":"Make two predictions about the future using will. For example, about cars or schools.","type":"curriculum"}],"topic":"Future plans and jobs","topicAr":"خطط المستقبل والشغل","weekdayAr":"الأربعاء"},{"day":6,"questions":[{"difficulty":"easy","hintAr":"بتعملوا إيه مع بعض عادة؟","id":"d6q1","keywords":["play","football","games","talk","walk","watch","cafe","club"],"minWords":7,"modelAnswer":"In our free time, we usually play football at the club near my house.","patterns":["\\bwe (usually|often|always)\\b","\\bwe (play|watch|talk|go)\\b"],"targetStructure":"Present simple (we)","text":"What do you usually do with your friends in your free time?","type":"life"},{"difficulty":"medium","hintAr":"نوع الأفلام ومثال واحد.","id":"d6q2","keywords":["action","comedy","funny","film","series","about","actor","story"],"minWords":9,"modelAnswer":"I like comedy films. My favourite one is about a man who travels to another country by mistake.","patterns":["\\bi like\\b","\\bit is about\\b","\\bthe film is\\b"],"targetStructure":"Present simple + describing","text":"What kind of films or series do you like? Tell me about one.","type":"life"},{"difficulty":"medium","hintAr":"صفتين للصاحب الكويس.","id":"d6q3","keywords":["kind","honest","helps","listens","loyal","funny","opinion","think"],"minWords":8,"modelAnswer":"In my opinion, a good friend is honest and helps you when you have a problem.","patterns":["\\ba good friend\\b","\\bi think\\b","\\bin my opinion\\b"],"targetStructure":"Opinion language","text":"What makes a good friend, in your opinion?","type":"life"},{"difficulty":"medium","hintAr":"رأيك في أسبوع التدريب نفسه.","id":"d6q4","keywords":["easy","hard","difficult","fun","enjoyed","learned","speaking","practice","better"],"minWords":8,"modelAnswer":"This week was fun for me. Speaking every day was hard at first, but it became easier.","patterns":["\\bit was\\b","\\bi (enjoyed|learned|felt)\\b"],"targetStructure":"Past simple + opinion","text":"How was this week of speaking practice for you? Was it easy or hard?","type":"life"},{"difficulty":"hard","hintAr":"كمّل الجملة بـ if و will.","id":"d6q5","keywords":["if","will","tomorrow","play","visit","study","watch","go"],"minWords":8,"modelAnswer":"If I have free time tomorrow, I will visit my grandmother and play with my cousins.","patterns":["\\bif i (have|get|finish)\\b[^.]*\\bi will\\b"],"targetStructure":"First conditional (if + present, will)","text":"Complete this idea in your own words: If I have free time tomorrow, I will...","type":"curriculum"}],"topic":"Friends, free time and opinions","topicAr":"الأصحاب ووقت الفراغ والآراء","weekdayAr":"الخميس"}],"level":"Prep.3 (تالتة إعدادي)","note":"Competition week: Saturday to Thursday, 6 days x 5 questions; Friday is results/winners day (no questions). Each day: 4 life/conversation questions + 1 curriculum-linked question (general Prep.3 grammar, not tied to a specific textbook). Questions are AUDIO ONLY for students (listening + speaking); text/hintAr/modelAnswer are shown only in feedback after answering. keywords/patterns are used by the rubric scorer.","version":2};
+
+const $ = (id) => document.getElementById(id);
+const state = {
+  code: "", displayName: "", day: 1, topicAr: "", isResults: false,
+  questions: [], qIndex: 0,
+  dayScore: 0, lastAnswerId: null, lastModel: "",
+  mediaRecorder: null, chunks: [], stream: null, audioBlob: null,
+  startedAt: 0, timerInt: null, maxRms: 0, durationSec: 0,
+  recognition: null, demoTranscript: "", warnConfirmed: false,
+};
+
+function show(id) {
+  for (const s of ["screenLogin","screenHome","screenQuestion","screenFeedback","screenSummary","screenBoard"])
+    $(s).classList.toggle("hidden", s !== id);
+  window.scrollTo(0, 0);
+}
+function showError(id, msg) { const el = $(id); el.textContent = msg; el.classList.toggle("hidden", !msg); }
+function speak(text, rate = 0.92) {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = rate;
+    const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith("en"));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) { /* TTS unsupported: handled by the check in showQuestion */ }
+}
+
+/* ================= API (real mode) ================= */
+async function api(path, opts = {}) {
+  const res = await fetch(CONFIG.BACKEND_URL + path, {
+    ...opts,
+    headers: { "X-Student-Code": state.code, ...(opts.headers || {}) },
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.messageAr || "حصلت مشكلة، حاول تاني.");
+  return data;
+}
+
+/* ================= Demo storage ================= */
+function demoStore() {
+  try { return JSON.parse(localStorage.getItem("ema_demo_" + state.code)) || { answers: {} }; }
+  catch (e) { return { answers: {} }; }
+}
+function demoSave(store) {
+  try { localStorage.setItem("ema_demo_" + state.code, JSON.stringify(store)); } catch (e) {}
+}
+
+/* ================= Login / home ================= */
+async function login() {
+  const code = $("codeInput").value.trim().toUpperCase();
+  showError("loginError", "");
+  if (code.length < 3) { showError("loginError", "دخّل الكود بتاعك الأول."); return; }
+  state.code = code;
+  $("loginBtn").disabled = true;
+  try {
+    if (DEMO) {
+      state.displayName = code === "TEACHER" ? "المستر" : "طالب تجريبي";
+      state.day = 1;
+    } else {
+      const r = await api("/api/login", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }),
+      });
+      state.displayName = r.displayName; state.day = r.day;
+    }
+    await loadHome();
+  } catch (e) { showError("loginError", e.message); }
+  $("loginBtn").disabled = false;
+}
+
+async function loadHome() {
+  showError("homeError", "");
+  if (DEMO) {
+    state.isResults = state.day === 7; // demo picker: 7 = Friday results
+    if (state.isResults) {
+      state.questions = []; state.dayScore = 0; state.topicAr = "يوم النتائج والفايزين";
+      $("dayChip").textContent = "الجمعة — يوم النتائج والفايزين 🏆";
+      $("dayProgress").style.width = "100%";
+      $("homeStatus").textContent = "النهاردة إجازة من الأسئلة 🎉 شوف النتيجة النهائية والفايزين.";
+      $("startBtn").disabled = true;
+      $("startBtn").textContent = "مفيش أسئلة النهاردة";
+      show("screenHome"); return;
+    }
+    const d = BANK.days[state.day - 1];
+    const store = demoStore();
+    // text is kept only so TTS can speak it; it is never rendered pre-answer.
+    state.questions = d.questions.map(q => ({
+      id: q.id, text: q.text,
+      done: q.id in store.answers, score: store.answers[q.id] ?? null,
+    }));
+    state.topicAr = d.topicAr;
+    state.dayScore = state.questions.reduce((s, q) => s + (q.score || 0), 0);
+    $("dayChip").textContent = `${d.weekdayAr} — ${d.topicAr}`;
+    renderHome();
+  } else {
+    const r = await api("/api/today");
+    if (r.state === "not_started") {
+      $("dayChip").textContent = "المسابقة لسه مبدأتش";
+      $("homeStatus").textContent = `هنبدأ يوم ${r.startDate}. جهّز نفسك 💪`;
+      $("startBtn").disabled = true; show("screenHome"); return;
+    }
+    if (r.state === "results" || r.state === "finished") {
+      state.isResults = true; state.day = r.day; state.questions = [];
+      $("dayChip").textContent = r.state === "results"
+        ? "الجمعة — يوم النتائج والفايزين 🏆" : "أسبوع المسابقة خلص";
+      $("homeStatus").textContent = r.state === "results"
+        ? "النهاردة إجازة من الأسئلة 🎉 شوف النتيجة النهائية والفايزين."
+        : "شوف الترتيب النهائي والفايزين 🏆";
+      $("dayProgress").style.width = "100%";
+      $("startBtn").disabled = true;
+      $("startBtn").textContent = "مفيش أسئلة النهاردة";
+      show("screenHome"); return;
+    }
+    state.isResults = false;
+    state.day = r.day; state.questions = r.questions; state.dayScore = r.dayScore;
+    state.topicAr = r.topicAr;
+    $("dayChip").textContent = `${r.weekdayAr || ""} — ${r.topicAr}`;
+    renderHome();
+  }
+  show("screenHome");
+}
+
+function renderHome() {
+  const done = state.questions.filter(q => q.done).length;
+  $("dayProgress").style.width = (done / state.questions.length * 100) + "%";
+  $("homeStatus").textContent = done === state.questions.length
+    ? `خلصت أسئلة النهاردة كلها ✅ نقاطك النهاردة: ${state.dayScore} / 50`
+    : `أهلًا ${state.displayName} 👋 جاوبت على ${done} من ${state.questions.length} أسئلة. نقاطك لحد دلوقتي: ${state.dayScore}`;
+  $("startBtn").disabled = done === state.questions.length;
+  $("startBtn").textContent = done === 0 ? "يلا نبدأ 🎤" : "كمّل الأسئلة 🎤";
+}
+
+/* ================= Question flow ================= */
+function startQuestions() {
+  state.qIndex = state.questions.findIndex(q => !q.done);
+  if (state.qIndex === -1) { showSummary(); return; }
+  showQuestion();
+}
+
+function showQuestion() {
+  const q = state.questions[state.qIndex];
+  $("qCounter").textContent = `سؤال ${state.qIndex + 1} من ${state.questions.length}`;
+  $("qTopic").textContent = state.topicAr || "";
+  $("qProgress").style.width = (state.qIndex / state.questions.length * 100) + "%";
+  // AUDIO ONLY: q.text goes to TTS only — never written on this screen.
+  resetRecording();
+  show("screenQuestion");
+  if (!("speechSynthesis" in window)) {
+    showError("qError", "متصفحك مش بيدعم نطق السؤال. جرّب متصفح كروم أو كلّم المستر.");
+  }
+  speak(q.text);
+}
+
+function resetRecording() {
+  state.audioBlob = null; state.demoTranscript = ""; state.warnConfirmed = false;
+  $("playback").classList.add("hidden"); $("playback").removeAttribute("src");
+  $("submitRow").classList.add("hidden");
+  $("recWarn").classList.add("hidden"); showError("qError", "");
+  $("recTimer").textContent = "0:00"; $("meterFill").style.width = "0%";
+  $("recHint").textContent = "دوس على الميكروفون واتكلم بالإنجليزي";
+  $("recBtn").classList.remove("recording"); $("recBtn").textContent = "🎤";
+}
+
+async function toggleRecord() {
+  if (state.mediaRecorder && state.mediaRecorder.state === "recording") { stopRecording(); return; }
+  try {
+    state.stream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true },
+    });
+  } catch (e) {
+    showError("qError", "المتصفح محتاج إذن الميكروفون. فعّل الإذن من إعدادات المتصفح وحاول تاني.");
+    return;
+  }
+  resetRecording();
+  const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"]
+    .find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+  state.chunks = [];
+  state.mediaRecorder = new MediaRecorder(state.stream, mime ? { mimeType: mime } : undefined);
+  state.mediaRecorder.ondataavailable = (e) => { if (e.data.size) state.chunks.push(e.data); };
+  state.mediaRecorder.onstop = onRecordingStopped;
+  state.mediaRecorder.start();
+  state.startedAt = Date.now(); state.maxRms = 0;
+  $("recBtn").classList.add("recording"); $("recBtn").textContent = "⏹️";
+  $("recHint").textContent = "بيسجّل... دوس تاني لما تخلص";
+  startMeter(state.stream);
+  startDemoRecognition();
+  state.timerInt = setInterval(() => {
+    const s = Math.floor((Date.now() - state.startedAt) / 1000);
+    $("recTimer").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    if (s >= 60) stopRecording(); // hard cap: answers are short
+  }, 250);
+}
+
+function startMeter(stream) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(stream);
+    const analyser = ctx.createAnalyser(); analyser.fftSize = 512;
+    src.connect(analyser);
+    const buf = new Uint8Array(analyser.fftSize);
+    const tick = () => {
+      if (!state.mediaRecorder || state.mediaRecorder.state !== "recording") { ctx.close(); return; }
+      analyser.getByteTimeDomainData(buf);
+      let sum = 0;
+      for (const v of buf) { const x = (v - 128) / 128; sum += x * x; }
+      const rms = Math.sqrt(sum / buf.length);
+      state.maxRms = Math.max(state.maxRms, rms);
+      $("meterFill").style.width = Math.min(100, rms * 400) + "%";
+      $("meterFill").style.background = rms < 0.02 ? "var(--warn)" : "var(--ok)";
+      requestAnimationFrame(tick);
+    };
+    tick();
+  } catch (e) { /* meter is a nicety; recording still works */ }
+}
+
+/* Demo-only: best-effort browser speech recognition for a rough transcript.
+   Real evaluation happens server-side with Deepgram. */
+function startDemoRecognition() {
+  if (!DEMO) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;
+  try {
+    state.recognition = new SR();
+    state.recognition.lang = "en-US"; state.recognition.interimResults = false;
+    state.recognition.onresult = (e) => {
+      state.demoTranscript = Array.from(e.results).map(r => r[0].transcript).join(" ");
+    };
+    state.recognition.onerror = () => {};
+    state.recognition.start();
+  } catch (e) { state.recognition = null; }
+}
+
+function stopRecording() {
+  clearInterval(state.timerInt);
+  if (state.recognition) { try { state.recognition.stop(); } catch (e) {} }
+  if (state.mediaRecorder && state.mediaRecorder.state === "recording") state.mediaRecorder.stop();
+  if (state.stream) state.stream.getTracks().forEach(t => t.stop());
+}
+
+function onRecordingStopped() {
+  state.durationSec = (Date.now() - state.startedAt) / 1000;
+  state.audioBlob = new Blob(state.chunks, { type: state.chunks[0]?.type || "audio/webm" });
+  $("playback").src = URL.createObjectURL(state.audioBlob);
+  $("playback").classList.remove("hidden");
+  $("submitRow").classList.remove("hidden");
+  $("recBtn").classList.remove("recording"); $("recBtn").textContent = "🎤";
+  $("recHint").textContent = "اسمع تسجيلك، ولو عجبك دوس «ابعت الإجابة»";
+  // Quality warnings BEFORE submit, so a bad recording never gets scored.
+  const warns = [];
+  if (state.durationSec < 1.5) warns.push("التسجيل قصير أوي — جاوب بجملة كاملة.");
+  if (state.maxRms > 0 && state.maxRms < 0.02)
+    warns.push("صوتك واطي أوي 🔉 قرّب الموبايل منك وسجّل تاني عشان التقييم يبقى عادل.");
+  if (warns.length) {
+    $("recWarn").innerHTML = warns.join("<br>") +
+      "<br>لو متأكد إن التسجيل كويس، دوس «ابعت الإجابة» مرة كمان.";
+    $("recWarn").classList.remove("hidden");
+  }
+}
+
+/* ================= Submit + feedback ================= */
+async function submitAnswer() {
+  if (!state.audioBlob) return;
+  const warnsVisible = !$("recWarn").classList.contains("hidden");
+  if (warnsVisible && !state.warnConfirmed) { state.warnConfirmed = true; return; }
+  const q = state.questions[state.qIndex];
+  $("submitBtn").disabled = true; $("submitBtn").textContent = "بيقيّم إجابتك... ⏳";
+  try {
+    const result = DEMO ? demoEvaluate(q) : await realSubmit(q);
+    if (result.status !== "scored") {
+      // Uncertain/empty: no penalty, stay on the question and retry.
+      showError("qError", (result.feedbackAr || []).join(" "));
+      resetRecording();
+      return;
+    }
+    q.done = true; q.score = result.score;
+    state.dayScore = result.dayScore ?? state.questions.reduce((s, x) => s + (x.score || 0), 0);
+    state.lastAnswerId = result.answerId || null;
+    state.lastModel = result.modelAnswer || "";
+    renderFeedback(result);
+  } catch (e) { showError("qError", e.message); }
+  $("submitBtn").disabled = false; $("submitBtn").textContent = "ابعت الإجابة ✅";
+}
+
+async function realSubmit(q) {
+  const form = new FormData();
+  form.append("questionId", q.id);
+  const ext = (state.audioBlob.type || "").includes("mp4") ? "mp4" : "webm";
+  form.append("audio", state.audioBlob, `answer.${ext}`);
+  return api("/api/submit", { method: "POST", body: form });
+}
+
+/* DEMO evaluator — clearly labelled, NOT real evaluation.
+   Uses the browser transcript when available, else recording duration. */
+function demoEvaluate(q) {
+  const full = BANK.days.flatMap(d => d.questions).find(x => x.id === q.id) || {};
+  const transcript = state.demoTranscript.trim();
+  const words = transcript ? transcript.toLowerCase().split(/\s+/) : [];
+  let breakdown, feedbackAr;
+  if (words.length >= 3) {
+    const hits = (full.keywords || []).filter(k => transcript.toLowerCase().includes(k)).length;
+    breakdown = {
+      answered: 2,
+      completeness: Math.min(3, 1 + hits * 0.7 + (words.length >= (full.minWords || 6) ? 1 : 0)),
+      grammar: hits > 0 ? 2.5 : 1.5,
+      detail: words.length >= (full.minWords || 6) + 6 ? 2 : words.length >= (full.minWords || 6) ? 1 : 0,
+    };
+    feedbackAr = ["(تجريبي) سمعناك وقيّمنا بشكل تقريبي من متصفحك."];
+  } else {
+    const d = state.durationSec;
+    const level = d >= 8 ? 1 : d >= 4 ? 0.75 : d >= 2 ? 0.5 : 0.25;
+    breakdown = { answered: 2 * level, completeness: 3 * level, grammar: 3 * level, detail: 2 * level };
+    feedbackAr = ["(تجريبي) متصفحك معرفش يحوّل صوتك لنص، فالنقاط دي تقريبية على حسب طول التسجيل بس."];
+  }
+  for (const k in breakdown) breakdown[k] = Math.round(breakdown[k] * 10) / 10;
+  const score = Math.round(Object.values(breakdown).reduce((a, b) => a + b, 0) * 10) / 10;
+  const store = demoStore(); store.answers[q.id] = score; demoSave(store);
+  return {
+    status: "scored", score, breakdown, feedbackAr,
+    transcript, modelAnswer: full.modelAnswer || "",
+    questionText: full.text || q.text, hintAr: full.hintAr || "",
+    dayScore: state.questions.reduce((s, x) => s + (x.id === q.id ? score : (x.score || 0)), 0),
+  };
+}
+
+const BAR_LABELS = [
+  ["answered", "جاوبت أصلًا", 2], ["completeness", "إجابة كاملة", 3],
+  ["grammar", "جرامر وكلمات", 3], ["detail", "تفاصيل زيادة ⭐", 2],
+];
+function renderFeedback(r) {
+  $("fbScore").textContent = r.score;
+  $("fbBars").innerHTML = BAR_LABELS.map(([key, lbl, max]) => `
+    <div class="bar-row"><span class="lbl">${lbl}</span>
+      <div class="bar"><div style="width:${(r.breakdown[key] / max) * 100}%"></div></div>
+      <span class="val">${r.breakdown[key]} / ${max}</span></div>`).join("");
+  $("fbText").innerHTML = (r.feedbackAr || []).map(f => `<div>${f}</div>`).join("");
+  // Now that the student has answered, reveal the written question to learn from.
+  $("fbQuestion").classList.toggle("hidden", !r.questionText);
+  if (r.questionText) $("fbQuestion").textContent = "❓ The question was: " + r.questionText;
+  $("fbHint").classList.toggle("hidden", !r.hintAr);
+  if (r.hintAr) $("fbHint").textContent = "💡 " + r.hintAr;
+  $("fbTranscript").classList.toggle("hidden", !r.transcript);
+  if (r.transcript) $("fbTranscript").textContent = "🎧 سمعناك بتقول: " + r.transcript;
+  $("fbModel").classList.toggle("hidden", !r.modelAnswer);
+  if (r.modelAnswer) $("fbModel").textContent = "✅ Model answer: " + r.modelAnswer;
+  $("listenModelBtn").classList.toggle("hidden", !r.modelAnswer);
+  $("appealDone").classList.add("hidden");
+  $("appealBtn").disabled = false;
+  const remaining = state.questions.filter(x => !x.done).length;
+  $("nextBtn").textContent = remaining ? "السؤال اللي بعده ➡️" : "شوف نتيجة اليوم 🎉";
+  show("screenFeedback");
+}
+
+async function appeal() {
+  $("appealBtn").disabled = true;
+  try {
+    if (!DEMO && state.lastAnswerId) {
+      await api("/api/appeal", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answerId: state.lastAnswerId }),
+      });
+    }
+    $("appealDone").classList.remove("hidden");
+  } catch (e) { $("appealBtn").disabled = false; alert(e.message); }
+}
+
+function nextQuestion() {
+  const next = state.questions.findIndex(q => !q.done);
+  if (next === -1) { showSummary(); return; }
+  state.qIndex = next; showQuestion();
+}
+
+function showSummary() {
+  $("sumScore").textContent = state.dayScore;
+  const fridayNote = state.day === 6
+    ? " وبكره الجمعة يوم النتائج وإعلان الفايزين 🏆" : "";
+  $("sumText").textContent = (state.dayScore >= 40
+    ? "يوم ممتاز! انت من الأوائل لو كملت كده كل يوم 🏆"
+    : state.dayScore >= 25
+      ? "يوم كويس! بكره حاول تزود تفاصيل في إجاباتك عشان نقاط أعلى 💪"
+      : "بداية الطريق! المهم إنك اتكلمت، وبكره هتبقى أحسن 🌱") + fridayNote;
+  show("screenSummary");
+}
+
+/* ================= Leaderboard ================= */
+async function showBoard() {
+  let rows;
+  if (DEMO) {
+    const store = demoStore();
+    const myTotal = Object.values(store.answers).reduce((a, b) => a + b, 0);
+    rows = [
+      { name: "أحمد (تجريبي)", total: 132 }, { name: "سارة (تجريبي)", total: 118 },
+      { name: "يوسف (تجريبي)", total: 97 }, { name: state.displayName + " (انت)", total: myTotal, isMe: true },
+      { name: "مريم (تجريبي)", total: 64 },
+    ].sort((a, b) => b.total - a.total);
+    $("boardNote").textContent = state.isResults
+      ? "دي أسماء تجريبية للعرض بس — يوم الجمعة الحقيقي هيظهر الفايزين هنا 🎉"
+      : "دي أسماء تجريبية للعرض بس — الترتيب الحقيقي هيظهر بعد الربط بالسيرفر.";
+  } else {
+    const r = await api("/api/leaderboard");
+    rows = r.rows;
+    state.isResults = r.state === "results" || r.state === "finished";
+    $("boardNote").textContent = state.isResults
+      ? "مبروك للفايزين 🎉 أول 3 ليهم مكافأة من المستر 🎁"
+      : "أول 3 يوم الجمعة ليهم مكافأة 🎁";
+  }
+  $("boardTitle").textContent = state.isResults ? "النتائج والفايزين 🏆" : "ترتيب الأسبوع 🏆";
+  const medals = ["🥇", "🥈", "🥉"];
+  $("boardBody").innerHTML = rows.map((r, i) => `
+    <tr class="${r.isMe ? "me" : ""}${state.isResults && i < 3 ? " winner" : ""}">
+      <td><span class="medal">${medals[i] || i + 1}</span></td>
+      <td>${r.name}</td><td>${r.total}</td></tr>`).join("");
+  show("screenBoard");
+}
+
+/* ================= Init ================= */
+function init() {
+  if (DEMO) {
+    $("demoBanner").classList.remove("hidden");
+    $("demoHint").classList.remove("hidden");
+    $("demoDayPicker").classList.remove("hidden");
+    $("daySelect").innerHTML = BANK.days.map(d =>
+      `<option value="${d.day}">${d.weekdayAr} — ${d.topicAr}</option>`).join("") +
+      `<option value="7">الجمعة — النتائج والفايزين 🏆</option>`;
+    $("daySelect").onchange = async (e) => { state.day = Number(e.target.value); await loadHome(); };
+  }
+  $("loginBtn").onclick = login;
+  $("codeInput").onkeydown = (e) => { if (e.key === "Enter") login(); };
+  $("startBtn").onclick = startQuestions;
+  $("boardBtn").onclick = () => showBoard().catch(e => showError("homeError", e.message));
+  $("recBtn").onclick = toggleRecord;
+  $("listenBtn").onclick = () => speak(state.questions[state.qIndex].text);
+  $("listenSlowBtn").onclick = () => speak(state.questions[state.qIndex].text, 0.68);
+  $("listenModelBtn").onclick = () => speak(state.lastModel);
+  $("submitBtn").onclick = submitAnswer;
+  $("rerecordBtn").onclick = resetRecording;
+  $("nextBtn").onclick = nextQuestion;
+  $("appealBtn").onclick = appeal;
+  $("sumBoardBtn").onclick = () => showBoard().catch(() => {});
+  $("sumHomeBtn").onclick = loadHome;
+  $("boardBackBtn").onclick = loadHome;
+  if (speechSynthesis) speechSynthesis.getVoices(); // warm up voice list
+}
+init();
+</script>
+</body>
+</html>
